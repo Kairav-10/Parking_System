@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Parking Login</title>
+    <link rel="stylesheet" href="login-style.css">
+</head>
+<body>
+    <div class="login-container">
+        <header>
+            <h1>🔐 Campus Parking</h1>
+            <p>Please log in to continue</p>
+        </header>
+
+        <form id="login-form">
+            <div class="input-group">
+                <label for="role">Select Role:</label>
+                <select id="role" required>
+                    <option value="" disabled selected>Choose your role...</option>
+                    <!-- Three different roles as requested -->
+                    <option value="admin">Administrator (Admin)</option>
+                    <option value="staff">Parking Staff</option>
+                    <option value="user">Student/Faculty (User)</option>
+                </select>
+            </div>
+
+            <div class="input-group">
+                <label for="username">Username:</label>
+                <input type="text" id="username" placeholder="Enter your username" required>
+            </div>
+
+            <div class="input-group">
+                <label for="password">Password:</label>
+                <input type="password" id="password" placeholder="Enter your password" required>
+            </div>
+
+            <button type="submit" class="btn-login">Log In</button>
+        </form>
+
+        <!-- Hidden message board for showing errors -->
+        <div id="login-message" class="message-board hidden"></div>
+    </div>
+
+    <!-- Link to the logic for the login page -->
+    <script src="login-script.js"></script>
+</body>
+</html>

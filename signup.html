@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Parking Sign Up</title>
+    <link rel="stylesheet" href="login-style.css">
+</head>
+<body>
+    <div class="login-container">
+        <header>
+            <h1>📝 Create Account</h1>
+            <p>Sign up to use the parking system</p>
+        </header>
+
+        <form id="signup-form">
+            <div class="input-group">
+                <label for="new-role">Select Your Role:</label>
+                <select id="new-role" required>
+                    <option value="" disabled selected>Choose your role...</option>
+                    <option value="admin">Administrator (Admin)</option>
+                    <option value="staff">Parking Staff</option>
+                    <option value="user">Student/Faculty (User)</option>
+                </select>
+            </div>
+
+            <div class="input-group">
+                <label for="new-username">Create Username:</label>
+                <input type="text" id="new-username" placeholder="Choose a username" required>
+            </div>
+
+            <div class="input-group">
+                <label for="new-password">Create Password:</label>
+                <input type="password" id="new-password" placeholder="Create a strong password" required>
+            </div>
+
+            <button type="submit" class="btn-login btn-signup">Sign Up</button>
+        </form>
+
+        <div style="text-align: center; margin-top: 20px;">
+            <p style="font-size: 0.9em; color: #555;">Already have an account? <a href="login.html" style="color: #3498db; text-decoration: none; font-weight: bold;">Log In Here</a></p>
+        </div>
+
+        <div id="signup-message" class="message-board hidden"></div>
+    </div>
+
+    <!-- Link to the logic for the signup page -->
+    <script src="signup-script.js"></script>
+</body>
+</html>

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Campus Parking</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-top">
+                <h1>🚗 Campus Parking System</h1>
+                <a href="#" id="logout-btn" class="logout-link">Log Out</a>
+            </div>
+            <p>Smart Booking & Billing Dashboard</p>
+            <p id="role-display" class="role-badge"></p>
+        </header>
+
+        <!-- Dynamic Message Board -->
+        <div id="message-board" class="message-board hidden">
+            <p id="message-text"></p>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- SHARED: PARKING GRID VIEW (Visible to all) -->
+        <!-- ========================================== -->
+        <div class="section">
+            <div class="section-header">
+                <h2>Parking Lot Status</h2>
+                <div class="legend">
+                    <span class="legend-item"><span class="dot available"></span> Available</span>
+                    <span class="legend-item"><span class="dot booked"></span> Booked</span>
+                    <span class="legend-item"><span class="dot occupied"></span> Occupied</span>
+                </div>
+            </div>
+            <!-- The grid where slots will be injected by JS -->
+            <div id="parking-grid" class="parking-grid"></div>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- USER DASHBOARD (Only visible to students)  -->
+        <!-- ========================================== -->
+        <div id="user-dashboard" class="dashboard-panel hidden">
+            <h2>My Booking</h2>
+            <div id="user-booking-info" class="info-card">
+                <p>You have no current bookings.</p>
+                <p class="hint">Click on any <strong style="color:#27ae60">Available</strong> slot above to book it.</p>
+            </div>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- STAFF DASHBOARD                            -->
+        <!-- ========================================== -->
+        <div id="staff-dashboard" class="dashboard-panel hidden">
+            <h2>Staff Controls</h2>
+            <p class="hint" id="staff-hint-text">Click on an <strong style="color:#e74c3c">Occupied</strong> slot above to Check-Out the vehicle and print the billing receipt.</p>
+            <div id="staff-booking-info" class="info-card" style="margin-top: 20px; border-top: 1px solid #ccc; padding-top: 10px;">
+                <!-- Staff's personal booking info injected here -->
+            </div>
+            
+            <h3 style="margin-top: 30px;">Live Parking List</h3>
+            <div class="table-container">
+                <table id="staff-live-table">
+                    <thead>
+                        <tr>
+                            <th>Slot</th>
+                            <th>User / Owner</th>
+                            <th>Check-In Time</th>
+                            <th>Current Duration</th>
+                        </tr>
+                    </thead>
+                    <tbody id="staff-live-tbody">
+                        <!-- Live active parking rows injected here -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- ADMIN DASHBOARD                            -->
+        <!-- ========================================== -->
+        <div id="admin-dashboard" class="dashboard-panel hidden">
+            <h2>Admin Controls</h2>
+            
+            <div id="admin-booking-info" class="info-card" style="margin-bottom: 20px; border-bottom: 1px solid #ccc; padding-bottom: 10px;">
+                <!-- Admin's personal booking info injected here -->
+            </div>
+            
+            <div class="admin-stats">
+                <div class="stat-card">
+                    <h3>Total Revenue</h3>
+                    <p id="total-revenue" class="money">$0.00</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Hourly Rate</h3>
+                    <p id="current-rate" class="money">$5.00</p>
+                </div>
+            </div>
+
+            <div class="admin-actions">
+                <div class="action-box">
+                    <label for="new-rate-input">Change Hourly Rate ($):</label>
+                    <div style="display:flex; gap:10px;">
+                        <input type="number" id="new-rate-input" min="1" step="0.5">
+                        <button id="btn-update-rate" class="btn-primary">Update</button>
+                    </div>
+                </div>
+                <div class="action-box">
+                    <label>Manage Slots:</label>
+                    <div style="display:flex; gap:10px;">
+                        <button id="btn-add-slot" class="btn-primary">+ Add 5 Slots</button>
+                        <button id="btn-reset-system" class="btn-danger">Reset Everything</button>
+                    </div>
+                </div>
+            </div>
+
+            <h3>Check-Out History Log</h3>
+            <div class="table-container">
+                <table id="history-table">
+                    <thead>
+                        <tr>
+                            <th>Slot</th>
+                            <th>User</th>
+                            <th>Check-In</th>
+                            <th>Check-Out</th>
+                            <th>Paid</th>
+                        </tr>
+                    </thead>
+                    <tbody id="history-tbody">
+                        <!-- History rows injected here -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- The Checkout Modal (Popup) -->
+    <div id="checkout-modal" class="modal hidden">
+        <div class="modal-content">
+            <h2>Vehicle Check-Out</h2>
+            <p><strong>Slot:</strong> <span id="modal-slot-id"></span></p>
+            <p><strong>User:</strong> <span id="modal-user"></span></p>
+            <p><strong>Duration:</strong> <span id="modal-duration"></span></p>
+            <hr>
+            <h3>Total Bill: <span id="modal-bill" class="money highlight"></span></h3>
+            <div class="modal-actions">
+                <button id="btn-confirm-checkout" class="btn-primary">Process Payment & Release Slot</button>
+                <button id="btn-cancel-checkout" class="btn-secondary">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
